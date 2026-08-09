@@ -21,10 +21,24 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 
     <style>
-        /* ==== ツール固有のスタイル（ライトテーマ対応） ==== */
+        /* ==== サイト全体の背景色 ==== */
+        body { background-color: #f1f5f9; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        /* ==== ツール固有のスタイル（Base64デザイン対応） ==== */
         h1 {
             text-align: center;
-            background: linear-gradient(45deg, #6c5ce7, #00b894);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -37,36 +51,37 @@
 
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
-            color: #666666;
+            font-size: 0.9rem;
+            color: #64748b;
             margin-bottom: 30px;
+            line-height: 1.6;
         }
 
         /* ドラッグ＆ドロップエリア */
         .drop-zone {
-            border: 2px dashed #6c5ce7;
+            border: 2px dashed #cbd5e1;
             padding: 30px 20px;
-            border-radius: 16px;
+            border-radius: 12px;
             text-align: center;
-            background-color: #f8f9fa;
+            background-color: #f8fafc;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
             margin-bottom: 25px;
         }
         .drop-zone:hover {
-            border-color: #5a4bcf;
-            background-color: #f1f0fe;
-            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.1);
+            border-color: #0ea5e9;
+            background-color: #f0f9ff;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
         }
-        .drop-zone p { margin: 0; font-size: 0.95rem; color: #2d3748; font-weight: bold; }
-        .file-select-link { color: #6c5ce7; text-decoration: underline; }
+        .drop-zone p { margin: 0; font-size: 0.95rem; color: #334155; font-weight: bold; }
+        .file-select-link { color: #0ea5e9; text-decoration: underline; }
 
         /* エディターエリア */
         .editor-panel {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border-radius: 12px;
             padding: 25px;
             margin-bottom: 25px;
             display: none;
@@ -75,7 +90,7 @@
         .file-name-display {
             font-size: 1rem;
             font-weight: bold;
-            color: #2b6cb0;
+            color: #0f172a;
             margin-bottom: 20px;
             text-align: center;
             word-break: break-all;
@@ -84,10 +99,10 @@
         .play-btn {
             display: block;
             width: 100%;
-            padding: 12px;
-            background: #f7fafc;
-            color: #6c5ce7;
-            border: 2px solid #6c5ce7;
+            padding: 14px;
+            background: #f0f9ff;
+            color: #0ea5e9;
+            border: 2px solid #0ea5e9;
             border-radius: 10px;
             font-size: 1.1rem;
             font-weight: bold;
@@ -96,14 +111,14 @@
             transition: 0.2s;
         }
         .play-btn:hover {
-            background: #f1f0fe;
-            box-shadow: 0 2px 8px rgba(108, 92, 231, 0.2);
+            background: #e0f2fe;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.2);
         }
         .play-btn.playing {
-            background: #6c5ce7;
+            background: #0ea5e9;
             color: #ffffff;
-            border-color: #6c5ce7;
-            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            border-color: #0ea5e9;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
         }
 
         /* スライダー共通デザイン */
@@ -114,14 +129,14 @@
             margin-bottom: 10px;
             font-weight: bold;
             font-size: 0.95rem;
-            color: #2d3748;
+            color: #475569;
         }
         .val-badge {
-            background: #ebf8ff;
-            color: #2b6cb0;
+            background: #f0f9ff;
+            color: #0ea5e9;
             padding: 2px 8px;
             border-radius: 6px;
-            border: 1px solid #bee3f8;
+            border: 1px solid #bae6fd;
             font-variant-numeric: tabular-nums;
         }
         input[type=range] {
@@ -135,136 +150,171 @@
             appearance: none;
             height: 22px; width: 22px;
             border-radius: 50%;
-            background: #3182ce;
+            background: #0ea5e9;
             cursor: pointer;
             margin-top: -9px;
-            box-shadow: 0 2px 6px rgba(49, 130, 206, 0.4);
+            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
             transition: 0.1s;
         }
         input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%; height: 5px; cursor: pointer;
-            background: #e2e8f0;
+            background: #cbd5e1;
             border-radius: 3px;
         }
 
-        /* シークバー用カスタム */
-        .seek-group input[type=range]::-webkit-slider-thumb {
-            background: #6c5ce7;
-            box-shadow: 0 2px 6px rgba(108, 92, 231, 0.4);
-        }
-        .seek-group .val-badge {
-            background: #f1f0fe;
-            color: #6c5ce7;
-            border: 1px solid #d6d1fa;
-        }
-
+        /* フォーマット選択 */
         .format-selection { margin-bottom: 20px; display: none; }
         .radio-group { display: flex; gap: 10px; }
         .radio-label {
             flex: 1; text-align: center; cursor: pointer; font-weight: bold;
             padding: 10px; border-radius: 8px; background: #ffffff;
-            border: 1px solid #cbd5e0; color: #4a5568; transition: 0.2s;
+            border: 1px solid #cbd5e1; color: #475569; transition: 0.2s;
         }
         .radio-label input { display: none; }
         .radio-label.checked {
-            border-color: #6c5ce7; background: #f1f0fe; color: #6c5ce7;
+            border-color: #0ea5e9; background: #f0f9ff; color: #0ea5e9;
         }
 
-        .convert-btn {
-            width: 100%; padding: 16px;
-            background: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
-            color: #ffffff; border: none; border-radius: 10px;
-            font-size: 1.05rem; font-weight: bold; cursor: pointer;
-            transition: 0.2s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
-            display: none;
+        /* アクションボタン類 */
+        .convert-btn, .download-action-btn {
+            width: 100%; padding: 15px 50px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: #ffffff; border: none; border-radius: 12px;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer;
+            transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            display: none; box-sizing: border-box; text-align: center; text-decoration: none;
         }
-        .convert-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108, 92, 231, 0.3); }
-        .convert-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .convert-btn:hover, .download-action-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45); 
+        }
+        .convert-btn:disabled { 
+            opacity: 0.5; cursor: not-allowed; pointer-events: none;
+            background: #e2e8f0; box-shadow: none; color: #94a3b8;
+        }
+        .download-action-btn { display: inline-block; margin-top: 15px; }
 
-        .download-action-btn {
-            display: inline-block; width: 100%; padding: 16px; box-sizing: border-box;
-            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-            color: #ffffff; border: none; border-radius: 10px; text-decoration: none;
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s;
-            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3); text-align: center; margin-top: 15px;
-        }
-        .download-action-btn:hover {
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
-        }
-
+        /* プログレス・ステータス */
         .progress-wrapper {
-            margin-top: 15px; background: #edf2f7; border-radius: 10px;
+            margin-top: 15px; background: #f1f5f9; border-radius: 10px;
             padding: 4px; border: 1px solid #e2e8f0; display: none;
         }
         .progress-bar {
-            height: 10px; width: 0%; background: linear-gradient(90deg, #6c5ce7, #00b894);
+            height: 10px; width: 0%; background: linear-gradient(90deg, #0ea5e9, #0284c7);
             border-radius: 6px; transition: width 0.1s linear;
         }
         .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; line-height: 1.5; }
-        .status-loading { color: #6c5ce7; }
-        .status-success { color: #27ae60; }
-        .status-error { color: #e74c3c; }
+        .status-loading { color: #0ea5e9; }
+        .status-success { color: #15803d; }
+        .status-error { color: #ef4444; }
 
-        /* スポンサーリンク */
+        /* ==== スポンサーリンク ==== */
         .sponsor-link {
             text-align: center;
             margin: 30px auto;
             max-width: 800px;
         }
         .sponsor-link p {
-            font-size: 0.8rem;
-            color: #666666;
+            font-size: 0.75rem;
+            color: #94a3b8;
             margin-bottom: 5px;
         }
         .sponsor-box {
-            background: #f8f9fa;
-            border: 1px dashed #cbd5e0;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
             padding: 20px;
-            min-height: 100px;
+            min-height: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #a0aec0;
+            color: #94a3b8;
             border-radius: 8px;
         }
 
         /* ==== SEO用テキストセクション ==== */
         .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto 40px auto;
             max-width: 800px;
-            margin: 40px auto 30px auto;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
         }
         .seo-content h2 {
             font-size: 1.25rem;
-            color: #2d3748;
-            margin-bottom: 15px;
-            margin-top: 30px;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
             text-align: left;
-            border-left: 3px solid #6c5ce7;
-            padding-left: 10px;
-            background: none;
-            -webkit-text-fill-color: initial;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .seo-content p, .seo-content li, .seo-content dd {
-            color: #4a5568;
-            font-size: 0.9rem;
-            line-height: 1.7;
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
         }
         .seo-content ul, .seo-content ol {
             padding-left: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
         }
-        .seo-content li { margin-bottom: 6px; }
-        .seo-content strong { color: #6c5ce7; }
-        .seo-content dt {
+        .seo-content li { margin-bottom: 12px; }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list {
+            margin: 0;
+            padding: 0;
+        }
+        .faq-list dt {
             font-weight: bold;
-            color: #6c5ce7;
-            margin-top: 15px;
-            margin-bottom: 4px;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .seo-content dd { margin-bottom: 15px; margin-left: 0; }
+        .faq-list dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .faq-list dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .container, .seo-content {
+                padding: 25px 20px;
+                margin: 30px 15px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -367,7 +417,7 @@
             </ol>
 
             <h2>よくある質問 (FAQ)</h2>
-            <dl>
+            <dl class="faq-list">
                 <dt>Q. カラオケの練習用に男性・女性キーへ変更できますか？</dt>
                 <dd>A. はい、可能です。キー変更スライダーを動かすことで、半音単位（+1〜+8、-1〜-8）でピッチを自由に調整できます。</dd>
                 
@@ -389,7 +439,7 @@
             <a href="contact.html">お問い合わせ</a>
         </div>
         <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-        <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+        <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
     </footer>
 
     <script>
@@ -631,7 +681,7 @@
                 link.click();
 
                 statusMsg.className = "status-msg status-success";
-                statusMsg.innerText = "処理が完了しました！自動で保存されない場合は下の緑色のボタンを押してください。";
+                statusMsg.innerText = "処理が完了しました！自動で保存されない場合は下のボタンを押してください。";
             } catch (error) {
                 console.error(error);
                 statusMsg.className = "status-msg status-error";

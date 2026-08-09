@@ -20,10 +20,24 @@
     <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
     
     <style>
-        /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
+        /* ==== サイト全体の背景色 ==== */
+        body { background-color: #f1f5f9; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        /* ==== ツール固有のスタイル (Base64デザイン対応) ==== */
         h1 {
             text-align: center;
-            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -36,45 +50,48 @@
 
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
-            color: #64748b; /* ライトテーマ用に暗く */
+            font-size: 0.9rem;
+            color: #64748b;
             margin-bottom: 35px;
+            line-height: 1.6;
         }
 
         /* ドラッグ＆ドロップエリア */
         .drop-zone {
-            border: 2px dashed rgba(255, 75, 108, 0.4);
+            border: 2px dashed #cbd5e1;
             padding: 40px 20px;
-            border-radius: 16px;
+            border-radius: 12px;
             text-align: center;
-            background-color: #f8fafc; /* ライトテーマ用の背景 */
+            background-color: #f8fafc;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
         }
         .drop-zone:hover, .drop-zone.dragover {
-            border-color: #ff4b2b;
-            background-color: rgba(255, 75, 108, 0.05);
+            border-color: #0ea5e9;
+            background-color: #f0f9ff;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
         }
         .drop-zone svg {
             width: 50px;
             height: 50px;
-            color: #94a3b8; /* アイコンを少し暗く */
+            color: #94a3b8;
             margin-bottom: 12px;
             transition: 0.2s;
         }
         .drop-zone:hover svg, .drop-zone.dragover svg {
-            color: #ff4b2b;
+            color: #0ea5e9;
             transform: scale(1.05);
         }
         .drop-zone p {
             margin: 0;
             font-size: 0.95rem;
-            color: #334155; /* 白背景で読める色に */
+            color: #334155;
             font-weight: bold;
             line-height: 1.6;
         }
         .file-select-link {
-            color: #ff4b2b;
+            color: #0ea5e9;
             text-decoration: underline;
         }
 
@@ -87,12 +104,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #ffffff; /* 白背景に変更 */
-            border: 1px solid #e2e8f0; /* 枠線を変更 */
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             padding: 12px 16px;
             border-radius: 12px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* 影をマイルドに */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
             animation: fadeIn 0.3s ease;
         }
         @keyframes fadeIn {
@@ -102,7 +119,7 @@
         .file-name {
             font-size: 0.9rem;
             font-weight: bold;
-            color: #334155; /* テキストをダークグレーに */
+            color: #334155;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -116,7 +133,7 @@
             gap: 6px;
         }
         .btn-icon {
-            background: #f1f5f9; /* ボタン背景をライトグレーに */
+            background: #f1f5f9;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             width: 32px;
@@ -142,26 +159,28 @@
         /* 結合するボタン */
         .merge-btn {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             color: white;
             border: none;
             border-radius: 12px;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(255, 75, 108, 0.3);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            box-sizing: border-box;
         }
-        .merge-btn:hover {
+        .merge-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 75, 108, 0.45);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
         }
         .merge-btn:disabled {
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
+            background: #e2e8f0;
+            border: none;
             color: #94a3b8;
             cursor: not-allowed;
+            pointer-events: none;
             transform: none;
             box-shadow: none;
         }
@@ -173,51 +192,87 @@
             margin-top: 18px;
             font-weight: bold;
         }
-        .status-success { color: #10b981; }
+        .status-success { color: #15803d; }
         .status-error { color: #ef4444; }
-        .status-loading { color: #3b82f6; }
+        .status-loading { color: #0ea5e9; }
 
         /* ==== SEO用テキストセクション ==== */
         .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto 40px auto;
             max-width: 800px;
-            margin: 50px auto 30px auto;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0; /* ボーダー色変更 */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
         }
         .seo-content h2 {
             font-size: 1.25rem;
-            color: #0f172a; /* ダークカラーに変更 */
-            margin-bottom: 15px;
-            margin-top: 30px;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
             text-align: left;
-            border-left: 3px solid #ff4b2b;
-            padding-left: 10px;
-            background: none;
-            -webkit-text-fill-color: #0f172a; /* 透過色変更 */
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
         }
         .seo-content p, .seo-content li, .seo-content dd {
-            color: #475569; /* グレー系に変更 */
-            font-size: 0.9rem;
-            line-height: 1.7;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
         }
         .seo-content ul, .seo-content ol {
             padding-left: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
         }
-        .seo-content li { margin-bottom: 6px; }
-        .seo-content strong { color: #ff4b2b; }
+        .seo-content li { margin-bottom: 12px; }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+        
+        /* FAQのスタイル調整 */
         .seo-content dt {
             font-weight: bold;
-            color: #ff4b2b;
-            margin-top: 15px;
-            margin-bottom: 4px;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .seo-content dd { margin-bottom: 15px; margin-left: 0; }
-        
-        /* スポンサーリンク用簡易スタイル(style.cssにない場合の保険) */
+        .seo-content dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .seo-content dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -235,6 +290,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .container, .seo-content {
+                padding: 25px 20px;
+                margin: 30px 15px;
+            }
         }
     </style>
 </head>
@@ -328,7 +391,7 @@
       <a href="contact.html">お問い合わせ</a>
     </div>
     <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-    <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+    <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
   </footer>
 
   <script>

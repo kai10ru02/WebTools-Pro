@@ -18,24 +18,38 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840367321068720" crossorigin="anonymous"></script>
     
     <style>
-        /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
+        /* ==== サイト全体の背景色 ==== */
+        body { background-color: #f1f5f9; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        /* ==== ツール固有のスタイル (Base64デザイン対応) ==== */
         .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-top: 0;
             margin-bottom: 10px;
-            font-size: 1.7rem;
+            font-size: 1.8rem;
             letter-spacing: 1px;
             font-weight: 800;
         }
 
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
-            color: #64748b; /* ダークグレーに変更 */
+            font-size: 0.9rem;
+            color: #64748b;
             margin-bottom: 35px;
             line-height: 1.6;
         }
@@ -44,16 +58,16 @@
         .drop-zone {
             border: 2px dashed #cbd5e1;
             padding: 40px 20px;
-            border-radius: 16px;
+            border-radius: 12px;
             text-align: center;
             background-color: #f8fafc;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
         }
         .drop-zone:hover, .drop-zone.dragover {
             border-color: #0ea5e9;
             background-color: #f0f9ff;
-            box-shadow: 0 0 20px rgba(14, 165, 233, 0.1) inset;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
         }
         .drop-zone svg {
             width: 55px;
@@ -67,23 +81,24 @@
             transform: scale(1.05);
         }
         .drop-zone p { margin: 0; font-size: 0.95rem; color: #334155; font-weight: bold; line-height: 1.6; }
-        .file-select-link { color: #0284c7; text-decoration: underline; }
+        .file-select-link { color: #0ea5e9; text-decoration: underline; }
 
         /* 結果エリアのレイアウト */
         .result-area {
             display: none;
             margin-top: 30px;
-            background: #f8fafc;
+            background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 16px;
+            border-radius: 12px;
             padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
         }
 
         /* プレビュー画像とスポイト機能のツールチップ */
         .preview-wrapper {
             text-align: center;
             margin-bottom: 25px;
-            background: #e2e8f0; /* 画像との境界をわかりやすく */
+            background: #f8fafc;
             border-radius: 12px;
             padding: 10px;
             border: 1px solid #cbd5e1;
@@ -100,7 +115,7 @@
             max-height: 380px;
             object-fit: contain;
             border-radius: 4px;
-            background: #fff; /* 透明画像用 */
+            background: #fff;
         }
 
         /* スポイトのツールチップデザイン */
@@ -136,7 +151,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0.9);
-            background: #2ecc71;
+            background: #15803d;
             color: #fff;
             padding: 15px 25px;
             border-radius: 30px;
@@ -177,7 +192,7 @@
             transform: translateY(-5px);
             background: #f0f9ff;
             border-color: #0ea5e9;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
         }
         .color-circle {
             width: 60px;
@@ -203,7 +218,7 @@
         .toast {
             position: absolute;
             top: -30px;
-            background: #2ecc71;
+            background: #15803d;
             color: #fff;
             padding: 4px 8px;
             border-radius: 4px;
@@ -218,38 +233,92 @@
             transform: translateY(-5px);
         }
 
-        .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; color: #0284c7; }
+        .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; color: #0ea5e9; }
 
-        /* SEO用テキストエリアのスタイル設定 */
-        .tool-description-section {
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0;
+        /* ==== SEO用テキストセクション ==== */
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto 40px auto;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+        .seo-content h2 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
             color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .seo-content li { margin-bottom: 12px; }
+        
+        /* PDFデザインのマーカー風ハイライト */
+        .seo-content strong, .highlight-text {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+            font-weight: bold;
+        }
+
+        /* FAQ（よくある質問）の専用スタイル */
+        .seo-content dl {
+            margin: 0;
+            padding: 0;
+        }
+        .seo-content dt {
+            font-weight: bold;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
             line-height: 1.7;
         }
-        .tool-description-section h2 {
-            font-size: 1.3rem;
-            color: #0f172a;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-left: 4px solid #0ea5e9;
-            padding-left: 10px;
+        .seo-content dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
-        .tool-description-section ul, .tool-description-section ol {
-            padding-left: 20px;
-            margin-bottom: 20px;
-        }
-        .tool-description-section li { margin-bottom: 8px; }
-        .tool-description-section dl { margin-bottom: 20px; }
-        .tool-description-section dt { font-weight: bold; color: #0284c7; margin-top: 12px; }
-        .tool-description-section dd { margin-left: 0; margin-bottom: 12px; color: #475569; }
-        .highlight-text { color: #0ea5e9; font-weight: bold; }
-        
+
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -267,6 +336,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .container, .seo-content {
+                padding: 25px 20px;
+                margin: 30px 15px;
+            }
         }
     </style>
 </head>
@@ -323,39 +400,39 @@
             </div>
 
             <div id="copy-toast-center" class="copy-toast-center">Copied!</div>
-
-            <div class="ad-slot">
-                <span class="ad-label">スポンサーリンク</span>
-                <div class="ad-wrapper">
-                    (広告スペース)
-                </div>
-            </div>
-
-            <section class="tool-description-section">
-                <h2>このカラー抽出ツールの特徴</h2>
-                <ul>
-                    <li><strong>直感的なスポイト機能（手動抽出）:</strong> 画像上の気になる色にカーソルを合わせる（スマホなら指でなぞる）だけで、そのピクセルのカラーコードをリアルタイム表示。クリックすると即座にコピーできます。</li>
-                    <li><strong>AIによる代表カラー自動抽出:</strong> 画像を読み込んだ瞬間に、画像内で最も使われている美しい主要カラー5色を自動解析し、パレットとして提示します。</li>
-                    <li><strong>サーバー送信不要で完全安全:</strong> 画像の読み込みや色の解析処理はすべてお使いのブラウザ内（ローカル）で行われます。画像データが外部サーバーへ送信されることはないため、未公開のデザイン素材でも安心してご利用いただけます。</li>
-                </ul>
-
-                <h2>カラーコードの取得方法</h2>
-                <ol>
-                    <li>「ファイルを選択」をクリックするか、解析したい画像（PNG, JPEG, WEBPなど）をエリアへドラッグ＆ドロップします。</li>
-                    <li><strong>【自動抽出】</strong> 画像下部にAIが解析した5色のカラーパレットが表示されます。ブロックをクリックするとコピーできます。</li>
-                    <li><strong>【手動抽出(スポイト)】</strong> 画像の上にカーソルを合わせるとツールチップが表示されます。欲しい色の場所で画像をクリックするとカラーコードがコピーされます。</li>
-                </ol>
-
-                <h2>よくある質問 (FAQ)</h2>
-                <dl>
-                    <dt>Q. スマホからでもスポイト機能は使えますか？</dt>
-                    <dd>A. はい、スマートフォンやタブレットからでも、画像の上を指でタップ（またはドラッグ）することで色の確認と取得が可能です。</dd>
-                    
-                    <dt>Q. 取得できるカラーコードの形式は何ですか？</dt>
-                    <dd>A. Webデザインやイラスト制作で最も標準的な「16進数（HEXコード: 例 #00F2FE）」と、「RGB数値」の両方を確認できます。クリップボードにはHEXコードがコピーされます。</dd>
-                </dl>
-            </section>
         </div>
+        
+        <div class="ad-slot">
+            <span class="ad-label">スポンサーリンク</span>
+            <div class="ad-wrapper">
+                (広告スペース)
+            </div>
+        </div>
+
+        <section class="seo-content">
+            <h2>このカラー抽出ツールの特徴</h2>
+            <ul>
+                <li><strong>直感的なスポイト機能（手動抽出）:</strong> 画像上の気になる色にカーソルを合わせる（スマホなら指でなぞる）だけで、そのピクセルのカラーコードをリアルタイム表示。クリックすると即座にコピーできます。</li>
+                <li><strong>AIによる代表カラー自動抽出:</strong> 画像を読み込んだ瞬間に、画像内で最も使われている美しい主要カラー5色を自動解析し、パレットとして提示します。</li>
+                <li><strong>サーバー送信不要で完全安全:</strong> 画像の読み込みや色の解析処理はすべてお使いのブラウザ内（ローカル）で行われます。画像データが外部サーバーへ送信されることはないため、未公開のデザイン素材でも安心してご利用いただけます。</li>
+            </ul>
+
+            <h2>カラーコードの取得方法</h2>
+            <ol>
+                <li>「ファイルを選択」をクリックするか、解析したい画像（PNG, JPEG, WEBPなど）をエリアへドラッグ＆ドロップします。</li>
+                <li><strong>【自動抽出】</strong> 画像下部にAIが解析した5色のカラーパレットが表示されます。ブロックをクリックするとコピーできます。</li>
+                <li><strong>【手動抽出(スポイト)】</strong> 画像の上にカーソルを合わせるとツールチップが表示されます。欲しい色の場所で画像をクリックするとカラーコードがコピーされます。</li>
+            </ol>
+
+            <h2>よくある質問 (FAQ)</h2>
+            <dl>
+                <dt>Q. スマホからでもスポイト機能は使えますか？</dt>
+                <dd>A. はい、スマートフォンやタブレットからでも、画像の上を指でタップ（またはドラッグ）することで色の確認と取得が可能です。</dd>
+                
+                <dt>Q. 取得できるカラーコードの形式は何ですか？</dt>
+                <dd>A. Webデザインやイラスト制作で最も標準的な「16進数（HEXコード: 例 #00F2FE）」と、「RGB数値」の両方を確認できます。クリップボードにはHEXコードがコピーされます。</dd>
+            </dl>
+        </section>
     </main>
 
     <footer>
@@ -367,7 +444,7 @@
             <a href="contact.html">お問い合わせ</a>
         </div>
         <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-        <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+        <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
     </footer>
 
     <script>

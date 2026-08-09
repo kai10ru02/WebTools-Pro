@@ -18,10 +18,24 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840367321068720" crossorigin="anonymous"></script>
     
     <style>
-        /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
+        /* ==== サイト全体の背景色 ==== */
+        body { background-color: #f1f5f9; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        /* ==== ツール固有のスタイル (Base64デザイン対応) ==== */
         .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -35,8 +49,9 @@
         .subtitle {
             text-align: center;
             font-size: 0.85rem;
-            color: #64748b; /* ダークグレーへ変更 */
+            color: #64748b;
             margin-bottom: 35px;
+            line-height: 1.6;
         }
 
         /* ドラッグ＆ドロップエリア */
@@ -47,7 +62,7 @@
             text-align: center;
             background-color: #f8fafc;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
             margin-bottom: 25px;
         }
         .drop-zone:hover, .drop-zone.dragover {
@@ -56,17 +71,17 @@
             box-shadow: 0 0 20px rgba(14, 165, 233, 0.1) inset;
         }
         .drop-zone p { margin: 0; font-size: 0.95rem; color: #334155; font-weight: bold; line-height: 1.6; }
-        .file-select-link { color: #0284c7; text-decoration: underline; }
+        .file-select-link { color: #0ea5e9; text-decoration: underline; }
 
         /* エディターパネル */
         .editor-panel {
             display: none;
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 16px;
+            border-radius: 12px;
             padding: 25px;
             margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
         }
 
         /* 設定項目のグリッドレイアウト */
@@ -124,11 +139,11 @@
             margin-bottom: 10px;
             font-weight: bold;
             font-size: 0.85rem;
-            color: #0284c7;
+            color: #475569;
         }
         .val-badge {
             background: #f0f9ff;
-            color: #0284c7;
+            color: #0ea5e9;
             padding: 2px 8px;
             border-radius: 6px;
             border: 1px solid #bae6fd;
@@ -148,13 +163,13 @@
             background: #0ea5e9;
             cursor: pointer;
             margin-top: -8px;
-            box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+            box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
             transition: 0.1s;
         }
         input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%; height: 4px; cursor: pointer;
-            background: #e2e8f0;
+            background: #cbd5e1;
             border-radius: 2px;
         }
 
@@ -162,7 +177,7 @@
         .preview-wrapper {
             text-align: center;
             margin-bottom: 25px;
-            background: #f1f5f9;
+            background: #f8fafc;
             border-radius: 12px;
             padding: 10px;
             border: 1px solid #cbd5e1;
@@ -189,14 +204,22 @@
 
         .download-btn {
             width: 100%; padding: 16px;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #ffffff; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: #ffffff; border: none; border-radius: 12px;
             font-size: 1.1rem; font-weight: bold; cursor: pointer;
-            transition: 0.2s; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-            text-align: center;
+            transition: 0.2s; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            text-align: center; box-sizing: border-box;
         }
-        .download-btn:hover {
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+        .download-btn:hover:not(:disabled) {
+            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+        }
+        .download-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+            background: #e2e8f0;
+            box-shadow: none;
+            color: #94a3b8;
         }
 
         .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; color: #0ea5e9; }
@@ -208,43 +231,87 @@
 
         /* ==== SEO用テキストセクション ==== */
         .seo-content {
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0;
-            color: #475569;
-            line-height: 1.7;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto 40px auto;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
         }
         .seo-content h2 {
             font-size: 1.25rem;
             color: #0f172a;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            border-left: 4px solid #0ea5e9;
-            padding-left: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
         }
         .seo-content ul, .seo-content ol {
             padding-left: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
         }
-        .seo-content li {
-            margin-bottom: 8px;
+        .seo-content li { margin-bottom: 12px; }
+        
+        /* PDFデザインのマーカー風ハイライト */
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+
+        /* FAQ（よくある質問）の専用スタイル */
+        .seo-content dl {
+            margin: 0;
+            padding: 0;
         }
         .seo-content dt {
             font-weight: bold;
             color: #0284c7;
-            margin-top: 15px;
-            margin-bottom: 4px;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         .seo-content dd {
-            margin-left: 0;
-            margin-bottom: 15px;
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
             color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .seo-content dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
         
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -263,6 +330,14 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .container, .seo-content {
+                padding: 25px 20px;
+                margin: 30px 15px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -274,10 +349,11 @@
         </a>
         <nav>
             <a href="index.html">ホーム</a>
+            <a href="about.html">管理者情報</a>
             <a href="terms.html">利用規約</a>
             <a href="privacy.html">プライバシーポリシー</a>
             <a href="contact.html">お問い合わせ</a>
-            <a href="about.html">管理者情報</a> </nav>
+        </nav>
     </header>
 
     <main>
@@ -344,54 +420,55 @@
                 <button class="download-btn" id="download-btn" onclick="downloadAll()">📥 全ての画像に透かしを入れて保存</button>
                 <div class="status-msg" id="status-msg"></div>
             </div>
-
-            <div class="ad-slot">
-                <span class="ad-label">スポンサーリンク</span>
-                <div class="ad-wrapper">
-                    (広告スペース)
-                </div>
-            </div>
-
-            <section class="seo-content">
-                <h2>画像に透かし（ウォーターマーク）を一括追加するツールの特徴</h2>
-                <ul>
-                    <li><strong>複数画像の一括処理：</strong> 1枚ずつ編集ソフトを開く必要はありません。数十枚の画像データを一度に読み込み、同じ位置・デザインで一瞬にして透かしを追加できます。</li>
-                    <li><strong>機密画像も安心のローカル処理：</strong> アップロードされた画像は外部のサーバーへ送信されません。あなたのパソコンやスマホのブラウザ内だけで処理が完結するため、情報漏洩のリスクはゼロです。</li>
-                    <li><strong>自由なカスタマイズ：</strong> 透かしのテキスト内容（コピーライト、名前、SNSのIDなど）、文字の色、配置場所（右下、中央など）、大きさ、透明度をリアルタイムでプレビューしながら調整できます。</li>
-                </ul>
-
-                <h2>透かし（ウォーターマーク）の入れ方・使い方</h2>
-                <ol>
-                    <li>上の点線エリアに、透かしを入れたい画像（複数選択可）をドラッグ＆ドロップして読み込みます。</li>
-                    <li>「透かしのテキスト」にお好きな文字（例: ©あなたの名前）を入力します。</li>
-                    <li>プレビュー画面を見ながら、テキストの色、配置場所、文字のサイズ、透明度を調整します。</li>
-                    <li>「全ての画像に透かしを入れて保存」ボタンを押すと、すべての画像が自動的にダウンロードされます（※ブラウザで「複数ファイルのダウンロード許可」が出た場合は許可してください）。</li>
-                </ol>
-
-                <h2>よくある質問 (FAQ)</h2>
-                <dl>
-                    <dt>Q. スマホからでも複数画像を一括処理できますか？</dt>
-                    <dd>A. はい、iPhoneやAndroidのスマートフォンからでも、写真アプリ等から複数枚を選択して一括で透かしを入れることが可能です。</dd>
-
-                    <dt>Q. どのような用途におすすめですか？</dt>
-                    <dd>A. ブログやSNS（X、Instagramなど）へアップロードする写真の無断転載・パクリ防止、イラストの著作権保護、ネットショップの商品画像への店名・ロゴテキスト入れなどに最適です。</dd>
-                    
-                    <dt>Q. 料金はかかりますか？</dt>
-                    <dd>A. いいえ、当ツールは完全無料でご利用いただけます。処理枚数の制限もありません。</dd>
-                </dl>
-            </section>
         </div>
+        
+        <div class="ad-slot">
+            <span class="ad-label">スポンサーリンク</span>
+            <div class="ad-wrapper">
+                (広告スペース)
+            </div>
+        </div>
+
+        <section class="seo-content">
+            <h2>画像に透かし（ウォーターマーク）を一括追加するツールの特徴</h2>
+            <ul>
+                <li><strong>複数画像の一括処理：</strong> 1枚ずつ編集ソフトを開く必要はありません。数十枚の画像データを一度に読み込み、同じ位置・デザインで一瞬にして透かしを追加できます。</li>
+                <li><strong>機密画像も安心のローカル処理：</strong> アップロードされた画像は外部のサーバーへ送信されません。あなたのパソコンやスマホのブラウザ内だけで処理が完結するため、情報漏洩のリスクはゼロです。</li>
+                <li><strong>自由なカスタマイズ：</strong> 透かしのテキスト内容（コピーライト、名前、SNSのIDなど）、文字の色、配置場所（右下、中央など）、大きさ、透明度をリアルタイムでプレビューしながら調整できます。</li>
+            </ul>
+
+            <h2>透かし（ウォーターマーク）の入れ方・使い方</h2>
+            <ol>
+                <li>上の点線エリアに、透かしを入れたい画像（複数選択可）をドラッグ＆ドロップして読み込みます。</li>
+                <li>「透かしのテキスト」にお好きな文字（例: ©あなたの名前）を入力します。</li>
+                <li>プレビュー画面を見ながら、テキストの色、配置場所、文字のサイズ、透明度を調整します。</li>
+                <li>「全ての画像に透かしを入れて保存」ボタンを押すと、すべての画像が自動的にダウンロードされます（※ブラウザで「複数ファイルのダウンロード許可」が出た場合は許可してください）。</li>
+            </ol>
+
+            <h2>よくある質問 (FAQ)</h2>
+            <dl>
+                <dt>Q. スマホからでも複数画像を一括処理できますか？</dt>
+                <dd>A. はい、iPhoneやAndroidのスマートフォンからでも、写真アプリ等から複数枚を選択して一括で透かしを入れることが可能です。</dd>
+
+                <dt>Q. どのような用途におすすめですか？</dt>
+                <dd>A. ブログやSNS（X、Instagramなど）へアップロードする写真の無断転載・パクリ防止、イラストの著作権保護、ネットショップの商品画像への店名・ロゴテキスト入れなどに最適です。</dd>
+                
+                <dt>Q. 料金はかかりますか？</dt>
+                <dd>A. いいえ、当ツールは完全無料でご利用いただけます。処理枚数の制限もありません。</dd>
+            </dl>
+        </section>
     </main>
 
     <footer>
         <div class="footer-links">
             <a href="index.html">ホーム</a>
+            <a href="about.html">管理者情報</a>
             <a href="terms.html">利用規約</a>
             <a href="privacy.html">プライバシーポリシー</a>
             <a href="contact.html">お問い合わせ</a>
-            <a href="about.html">管理者情報</a> </div>
+        </div>
         <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-        <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+        <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
     </footer>
 
     <script>
@@ -526,7 +603,7 @@
                 await new Promise(resolve => setTimeout(resolve, 400));
             }
 
-            statusMsg.style.color = "#10b981";
+            statusMsg.style.color = "#15803d";
             statusMsg.innerText = "すべての画像に透かしを追加して保存しました！\n※ブラウザ上部に「複数ファイルのダウンロードを許可しますか？」と出た場合は「許可」を押してください。";
             downloadBtn.disabled = false;
             downloadBtn.innerText = "📥 全ての画像に透かしを入れて保存";

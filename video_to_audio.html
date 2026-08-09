@@ -20,10 +20,24 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
     
     <style>
-        /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
+        /* ==== サイト全体の背景色 ==== */
+        body { background-color: #f1f5f9; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
+        }
+
+        /* ==== ツール固有のスタイル (Base64デザイン対応) ==== */
         h1 {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #00b4d8), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -36,39 +50,40 @@
 
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
-            color: #64748b; /* ライトテーマ用に調整 */
+            font-size: 0.9rem;
+            color: #64748b;
             margin-bottom: 35px;
+            line-height: 1.6;
         }
 
         /* ドラッグ＆ドロップエリア */
         .drop-zone {
-            border: 2px dashed #cbd5e1; /* ライトグレーの破線 */
+            border: 2px dashed #cbd5e1;
             padding: 40px 20px;
             border-radius: 16px;
             text-align: center;
             background-color: #f8fafc;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
         }
         .drop-zone:hover, .drop-zone.dragover {
-            border-color: #4facfe;
+            border-color: #0ea5e9;
             background-color: #f0f9ff;
-            box-shadow: 0 0 20px rgba(79, 172, 254, 0.1) inset;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
         }
         .drop-zone svg {
             width: 55px;
             height: 55px;
-            color: #94a3b8; /* アイコンカラー */
+            color: #94a3b8;
             margin-bottom: 12px;
             transition: 0.2s;
         }
         .drop-zone:hover svg, .drop-zone.dragover svg {
-            color: #4facfe;
+            color: #0ea5e9;
             transform: scale(1.05);
         }
         .drop-zone p { margin: 0; font-size: 0.95rem; color: #334155; font-weight: bold; line-height: 1.6; }
-        .file-select-link { color: #0284c7; text-decoration: underline; }
+        .file-select-link { color: #0ea5e9; text-decoration: underline; }
 
         /* ファイル情報カード */
         .file-info-card {
@@ -80,7 +95,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
         }
         .file-details {
             overflow: hidden;
@@ -92,7 +107,7 @@
         .file-name {
             font-size: 0.95rem;
             font-weight: bold;
-            color: #334155;
+            color: #0f172a;
             margin-bottom: 4px;
         }
         .file-size { font-size: 0.8rem; color: #64748b; }
@@ -102,17 +117,17 @@
             border: 1px solid #f87171;
             color: #ef4444;
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 0.8rem;
             font-weight: bold;
-            transition: 0.15s;
+            transition: 0.2s;
         }
         .remove-btn:hover { background: #ef4444; color: #ffffff; }
 
         /* フォーマット選択 */
         .format-selection { margin-top: 25px; margin-bottom: 30px; }
-        .format-label { display: block; font-size: 0.9rem; font-weight: bold; color: #0284c7; margin-bottom: 10px; }
+        .format-label { display: block; font-size: 0.9rem; font-weight: bold; color: #475569; margin-bottom: 10px; }
         .radio-group { display: flex; gap: 15px; }
         .radio-label {
             flex: 1; background: #ffffff; border: 2px solid #e2e8f0;
@@ -121,75 +136,121 @@
             color: #475569;
         }
         .radio-label input { display: none; }
-        .radio-label:hover { border-color: rgba(79, 172, 254, 0.5); }
-        .radio-label.checked { border-color: #4facfe; background: #f0f9ff; color: #0284c7; box-shadow: 0 0 15px rgba(79, 172, 254, 0.15); }
+        .radio-label:hover { border-color: rgba(14, 165, 233, 0.5); background: #f8fafc; }
+        .radio-label.checked { border-color: #0ea5e9; background: #f0f9ff; color: #0ea5e9; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1); }
 
         /* プログレスバー */
         .progress-wrapper {
-            margin-top: 20px; background: #e2e8f0; border-radius: 10px;
-            padding: 4px; border: 1px solid #cbd5e1; display: none;
+            margin-top: 20px; background: #f1f5f9; border-radius: 10px;
+            padding: 4px; border: 1px solid #e2e8f0; display: none;
         }
         .progress-bar {
-            height: 12px; width: 0%; background: linear-gradient(90deg, var(--primary-cyan, #00b4d8), #4facfe);
-            border-radius: 8px; transition: width 0.1s linear; box-shadow: 0 0 10px rgba(79, 172, 254, 0.4);
+            height: 10px; width: 0%; background: linear-gradient(90deg, #0ea5e9, #0284c7);
+            border-radius: 6px; transition: width 0.1s linear;
         }
 
         /* 変換ボタン */
         .convert-btn {
-            width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-cyan, #00b4d8) 0%, #4facfe 100%);
-            color: white; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: bold;
-            cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            width: 100%; padding: 16px; background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            box-sizing: border-box;
         }
-        .convert-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 172, 254, 0.45); }
+        .convert-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45); }
         .convert-btn:disabled {
-            background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0;
-            cursor: not-allowed; transform: none; box-shadow: none;
+            background: #e2e8f0; color: #94a3b8; border: none;
+            cursor: not-allowed; transform: none; box-shadow: none; pointer-events: none;
         }
 
         /* 状態メッセージ */
-        .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; }
-        .status-success { color: #10b981; }
+        .status-msg { text-align: center; font-size: 0.9rem; margin-top: 15px; font-weight: bold; line-height: 1.5; }
+        .status-success { color: #15803d; }
         .status-error { color: #ef4444; }
-        .status-loading { color: #3b82f6; }
+        .status-loading { color: #0ea5e9; }
 
         /* ==== SEO用テキストセクション ==== */
         .seo-content {
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px auto 40px auto;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            box-sizing: border-box;
         }
         .seo-content h2 {
             font-size: 1.25rem;
             color: #0f172a;
-            margin-bottom: 15px;
-            margin-top: 30px;
+            margin-top: 0;
+            margin-bottom: 25px;
             text-align: left;
-            border-left: 3px solid #4facfe;
-            padding-left: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .seo-content p, .seo-content li, .seo-content dd {
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
             color: #475569;
-            font-size: 0.9rem;
-            line-height: 1.7;
+            font-size: 0.95rem;
+            line-height: 1.8;
         }
         .seo-content ul, .seo-content ol {
             padding-left: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
         }
-        .seo-content li { margin-bottom: 6px; }
-        .seo-content strong { color: #0284c7; }
+        .seo-content li { margin-bottom: 12px; }
+        
+        /* PDFデザインのマーカー風ハイライト */
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+
+        /* FAQ（よくある質問）の専用スタイル */
+        .seo-content dl {
+            margin: 0;
+            padding: 0;
+        }
         .seo-content dt {
             font-weight: bold;
             color: #0284c7;
-            margin-top: 15px;
-            margin-bottom: 4px;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .seo-content dd { margin-bottom: 15px; margin-left: 0; }
-        
+        .seo-content dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .seo-content dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -207,6 +268,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .container, .seo-content {
+                padding: 25px 20px;
+                margin: 30px 15px;
+            }
         }
     </style>
 </head>
@@ -282,33 +351,6 @@
             </div>
             <div class="status-msg" id="status-msg"></div>
 
-            <section class="seo-content">
-                <h2>動画から音声を抽出するツールの特徴</h2>
-                <ul>
-                    <li><strong>完全ブラウザ完結で安全：</strong> アップロードされた動画は外部のサーバーに一切送信されません。あなたのパソコンやスマートフォンの内部（ローカル環境）だけで処理されるため、プライベートな動画でも安全に音声を抽出できます。</li>
-                    <li><strong>高速かつ無制限に変換：</strong> サーバーへのアップロードやダウンロードの待ち時間が発生しないため、大容量の動画ファイルでもあっという間に処理が完了します。回数やサイズの制限もありません。</li>
-                    <li><strong>MP3とWAVの高音質保存に対応：</strong> 抽出した音声は、世界で最も汎用的なMP3形式、または音質劣化のないWAV形式のどちらかを選んで保存できます。</li>
-                </ul>
-
-                <h2>音声抽出の使い方・手順</h2>
-                <ol>
-                    <li>上のエリアに、音声を抜き出したい動画ファイル（MP4, WebMなど）をドラッグ＆ドロップします。</li>
-                    <li>抽出後の保存形式を「MP3」か「WAV」から選択します。</li>
-                    <li>「音声を抽出して保存」ボタンを押すと処理が開始され、自動的に音声ファイルがダウンロードされます。</li>
-                </ol>
-
-                <h2>よくある質問 (FAQ)</h2>
-                <dl>
-                    <dt>Q. どんな動画形式に対応していますか？</dt>
-                    <dd>A. MP4, WebM, MOVなど、お使いのブラウザが標準で対応している一般的な動画形式であれば音声を抽出可能です。</dd>
-                    
-                    <dt>Q. 長時間の動画（映画など）でも抽出できますか？</dt>
-                    <dd>A. サーバー側の制限はありませんが、ブラウザのメモリを使用して処理を行うため、数時間におよぶ極端に大きな動画の場合は、お使いの端末のスペック（メモリ容量）によって処理が停止する場合があります。</dd>
-
-                    <dt>Q. 元の動画ファイルが壊れたり画質が落ちたりしませんか？</dt>
-                    <dd>A. いいえ。当ツールは動画の中から「音声データだけをコピーして抜き出す」処理を行うため、元の動画ファイルには一切影響を与えません。</dd>
-                </dl>
-            </section>
         </div>
 
         <div class="ad-slot">
@@ -317,6 +359,34 @@
                 (広告スペース)
             </div>
         </div>
+        
+        <section class="seo-content">
+            <h2>動画から音声を抽出するツールの特徴</h2>
+            <ul>
+                <li><strong>完全ブラウザ完結で安全：</strong> アップロードされた動画は外部のサーバーに一切送信されません。あなたのパソコンやスマートフォンの内部（ローカル環境）だけで処理されるため、プライベートな動画でも安全に音声を抽出できます。</li>
+                <li><strong>高速かつ無制限に変換：</strong> サーバーへのアップロードやダウンロードの待ち時間が発生しないため、大容量の動画ファイルでもあっという間に処理が完了します。回数やサイズの制限もありません。</li>
+                <li><strong>MP3とWAVの高音質保存に対応：</strong> 抽出した音声は、世界で最も汎用的なMP3形式、または音質劣化のないWAV形式のどちらかを選んで保存できます。</li>
+            </ul>
+
+            <h2>音声抽出の使い方・手順</h2>
+            <ol>
+                <li>上のエリアに、音声を抜き出したい動画ファイル（MP4, WebMなど）をドラッグ＆ドロップします。</li>
+                <li>抽出後の保存形式を「MP3」か「WAV」から選択します。</li>
+                <li>「音声を抽出して保存」ボタンを押すと処理が開始され、自動的に音声ファイルがダウンロードされます。</li>
+            </ol>
+
+            <h2>よくある質問 (FAQ)</h2>
+            <dl>
+                <dt>Q. どんな動画形式に対応していますか？</dt>
+                <dd>A. MP4, WebM, MOVなど、お使いのブラウザが標準で対応している一般的な動画形式であれば音声を抽出可能です。</dd>
+                
+                <dt>Q. 長時間の動画（映画など）でも抽出できますか？</dt>
+                <dd>A. サーバー側の制限はありませんが、ブラウザのメモリを使用して処理を行うため、数時間におよぶ極端に大きな動画の場合は、お使いの端末のスペック（メモリ容量）によって処理が停止する場合があります。</dd>
+
+                <dt>Q. 元の動画ファイルが壊れたり画質が落ちたりしませんか？</dt>
+                <dd>A. いいえ。当ツールは動画の中から「音声データだけをコピーして抜き出す」処理を行うため、元の動画ファイルには一切影響を与えません。</dd>
+            </dl>
+        </section>
     </main>
 
     <footer>
@@ -328,7 +398,7 @@
             <a href="contact.html">お問い合わせ</a>
         </div>
         <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-        <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+        <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
     </footer>
 
     <script>
@@ -363,8 +433,8 @@
         function loadFile(file) {
             targetFile = file;
             fileNameDisplay.innerText = file.name;
-            // JS内で白に変更していた文字色を、ライトテーマ用のダークグレーに変更
-            fileNameDisplay.style.color = "#334155"; 
+            // ライトテーマ用のダークグレーに変更
+            fileNameDisplay.style.color = "#0f172a"; 
             fileSizeDisplay.innerText = (file.size / (1024 * 1024)).toFixed(2) + " MB";
             
             removeBtn.style.display = "inline-block";
@@ -376,7 +446,7 @@
         function clearFile() {
             targetFile = null;
             fileNameDisplay.innerText = "動画ファイルが選択されていません";
-            // JS内でグレーに変更していた文字色を、ライトテーマ用のライトグレーに変更
+            // ライトテーマ用のライトグレーに変更
             fileNameDisplay.style.color = "#94a3b8"; 
             fileSizeDisplay.innerText = "-- MB";
             

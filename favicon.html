@@ -22,14 +22,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
     <style>
+        /* ==== 全体レイアウト調整用 ==== */
+        .main-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
-        h1 {
+        .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-top: 0;
+            margin-top: 20px;
             margin-bottom: 10px;
             font-size: 1.8rem;
             letter-spacing: 1px;
@@ -38,43 +45,46 @@
         
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
-            color: #64748b; /* ライトテーマ用のダークグレー */
-            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 35px;
+            line-height: 1.6;
         }
 
+        /* ツール本体エリア */
         .tool-panel {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
+        /* ドラッグ＆ドロップエリア (既存レイアウト維持、デザイン調整) */
         .upload-area {
             border: 2px dashed #cbd5e1;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 40px 20px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s;
-            margin-bottom: 20px;
+            transition: all 0.2s ease;
+            margin-bottom: 25px;
             background-color: #f8fafc;
         }
         .upload-area:hover, .upload-area.dragover {
             border-color: #0ea5e9;
             background-color: #f0f9ff;
-            box-shadow: 0 0 20px rgba(14, 165, 233, 0.1) inset;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
         }
         .upload-area p {
-            color: #334155;
+            color: #0f172a;
             margin-bottom: 10px;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: bold;
         }
         .upload-area span {
-            color: #94a3b8;
+            color: #64748b;
             font-size: 0.85rem;
         }
 
@@ -85,29 +95,30 @@
         }
         .preview-container img {
             max-width: 150px;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
-            background: #ffffff; /* 透過画像用に白背景を追加 */
+            background: #ffffff;
         }
 
+        /* コントロールボタン群 */
         .action-bar {
-            text-align: center;
-            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
         }
         
-        /* ボタンのデザイン */
         button.btn-primary {
             width: 100%;
-            font-size: 1.1rem;
-            font-weight: bold;
-            padding: 16px;
-            cursor: pointer;
-            border: none;
+            padding: 15px 50px;
             background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             color: #ffffff;
-            border-radius: 8px;
-            transition: all 0.2s;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
             box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
         }
         button.btn-primary:hover {
@@ -123,67 +134,131 @@
             transform: none;
         }
 
+        /* テキストエリア (HTML出力) 用スタイル */
         .html-output-area {
             display: none;
+            margin-bottom: 25px;
             margin-top: 25px;
-            border-top: 1px solid #e2e8f0;
-            padding-top: 25px;
         }
         .html-output-area label {
-            color: #0284c7;
-            font-weight: bold;
-            font-size: 1rem;
             display: block;
+            color: #475569;
             margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
         }
         textarea {
             width: 100%;
-            height: 160px;
-            padding: 15px;
-            background-color: #f8fafc;
+            height: 150px;
+            background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            color: #334155;
-            font-size: 0.9rem;
-            font-family: 'Courier New', Consolas, monospace;
-            box-sizing: border-box;
+            border-radius: 12px;
+            padding: 15px;
+            color: #0f172a;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
             resize: vertical;
-            transition: all 0.2s;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            outline: none;
+            transition: all 0.3s ease;
+            line-height: 1.5;
+            box-sizing: border-box;
         }
-        textarea:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+        textarea:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            background: #ffffff;
+        }
+        textarea[readonly] {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #475569;
+        }
+        textarea[readonly]:focus {
+            box-shadow: none;
+            border-color: #e2e8f0;
+        }
 
-        /* ==== SEO用テキストセクション ==== */
-        .seo-content { padding-top: 20px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+        /* ==== SEO用テキストセクション (共通スタイル) ==== */
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
         .seo-content h2 {
             font-size: 1.3rem;
             color: #0f172a;
-            margin-bottom: 20px;
-            margin-top: 30px;
+            margin-top: 0;
+            margin-bottom: 25px;
             text-align: left;
-            border-left: 4px solid #0ea5e9;
-            padding-left: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
         }
         .seo-content p, .seo-content li, .seo-content dd {
             color: #475569;
             font-size: 0.95rem;
             line-height: 1.8;
         }
-        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 30px; }
-        .seo-content li { margin-bottom: 8px; }
-        .seo-content strong { color: #0ea5e9; }
-        .seo-content dt {
-            font-weight: bold;
-            color: #0ea5e9;
-            margin-top: 20px;
-            margin-bottom: 5px;
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+            margin-bottom: 40px;
         }
-        .seo-content dd { margin-bottom: 20px; margin-left: 0; }
+        .seo-content li {
+            margin-bottom: 12px;
+        }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list {
+            margin: 0;
+            padding: 0;
+        }
+        .faq-list dt {
+            font-weight: bold;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-list dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .faq-list dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -201,6 +276,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .tool-panel {
+                padding: 25px 20px;
+            }
+            .seo-content {
+                padding: 25px 20px;
+            }
         }
     </style>
 </head>
@@ -228,9 +313,9 @@
             </div>
         </div>
 
-        <div class="container">
-            <h1>ファビコン一括生成器</h1>
-            <div class="subtitle">1枚の画像から、Webサイトに必要なすべてのアイコンを自動生成します。</div>
+        <div class="main-wrapper">
+            <h1 class="tool-heading">ファビコン一括生成器</h1>
+            <p class="subtitle">1枚の画像から、Webサイトに必要なすべてのアイコンを自動生成します。</p>
             
             <div class="tool-panel">
                 <div class="upload-area" id="drop-zone">
@@ -277,7 +362,7 @@
                 </ol>
 
                 <h2>よくある質問 (FAQ)</h2>
-                <dl>
+                <dl class="faq-list">
                     <dt>Q. どんなサイズの画像を用意すればいいですか？</dt>
                     <dd>A. 一番大きなアイコンサイズに合わせて、<strong>512×512ピクセル以上の「正方形」の画像</strong>をご用意いただくのが最適です。</dd>
                     
@@ -300,7 +385,7 @@
             <a href="contact.html">お問い合わせ</a>
         </div>
         <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-        <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+        <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内（ローカル）で処理されるため、データが外部に送信されることはありません。</div>
     </footer>
 
     <script>

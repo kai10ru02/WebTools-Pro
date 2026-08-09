@@ -23,14 +23,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/diff_match_patch/20121119/diff_match_patch.js"></script>
 
     <style>
-        /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
+        /* ==== ツール固有のスタイル (Base64デザイン適応) ==== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         h1 {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-top: 0;
+            margin-top: 20px;
             margin-bottom: 35px;
             font-size: 1.8rem;
             letter-spacing: 1px;
@@ -71,7 +77,7 @@
             padding: 15px;
             background-color: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
+            border-radius: 12px;
             color: #0f172a;
             font-size: 0.95rem;
             line-height: 1.6;
@@ -90,9 +96,9 @@
         }
 
         .btn-primary {
-            padding: 14px 30px;
-            border-radius: 8px;
-            font-size: 1.05rem;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
             border: none;
@@ -110,11 +116,11 @@
         .result-panel {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 20px;
+            border-radius: 16px;
+            padding: 30px;
             min-height: 150px;
             display: none; /* 初期は非表示 */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
         }
         
         .result-header {
@@ -170,20 +176,52 @@
             padding: 1px 3px;
         }
 
-        /* SEO用テキストセクション */
-        .seo-content { margin-top: 60px; padding-top: 40px; border-top: 1px solid #e2e8f0; }
-        .seo-content h2 { font-size: 1.3rem; color: #0f172a; margin-bottom: 20px; text-align: left; border-left: 4px solid #0ea5e9; padding-left: 12px; text-shadow: none; }
-        .seo-content p, .seo-content li, .seo-content dd { color: #475569; font-size: 0.95rem; line-height: 1.8; }
-        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 30px; }
-        .seo-content li { margin-bottom: 8px; }
-        .seo-content strong { color: #0ea5e9; }
-        .seo-content dt { font-weight: bold; color: #0ea5e9; margin-top: 20px; margin-bottom: 5px; }
-        .seo-content dd { margin-bottom: 20px; margin-left: 0; }
+        /* ==== SEO用テキストセクション ==== */
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            color: #475569; line-height: 1.8; font-size: 0.95rem;
+            margin-top: 40px;
+        }
+        .seo-content h2 { 
+            font-size: 1.3rem; 
+            color: #0f172a; 
+            margin-top: 0; 
+            margin-bottom: 25px; 
+            text-align: left; 
+            border-bottom: 2px solid #f1f5f9; 
+            padding-bottom: 10px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        .seo-content h2::before { 
+            content: ''; 
+            display: inline-block; 
+            width: 4px; 
+            height: 1.2em; 
+            background: #0ea5e9; 
+            border-radius: 2px; 
+        }
+        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 40px; }
+        .seo-content li { margin-bottom: 12px; }
+        .seo-content strong { color: #0f172a; background: linear-gradient(transparent 70%, #bae6fd 70%); }
+        
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list { margin: 0; padding: 0; }
+        .faq-list dt { font-weight: bold; color: #0284c7; background: #f0f9ff; padding: 15px 20px; border-radius: 8px; margin-top: 20px; margin-bottom: 0; display: flex; align-items: center; gap: 10px; }
+        .faq-list dd { margin: 0; padding: 15px 20px 25px 20px; border-bottom: 1px dashed #cbd5e1; color: #475569; font-size: 0.95rem; line-height: 1.7; }
+        .faq-list dd:last-child { border-bottom: none; padding-bottom: 0; }
         
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -201,6 +239,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .seo-content, .result-panel { padding: 25px 20px; }
         }
     </style>
 </head>
@@ -280,7 +323,7 @@
             </ol>
 
             <h2>よくある質問 (FAQ)</h2>
-            <dl>
+            <dl class="faq-list">
                 <dt>Q. プログラミングのソースコードの比較にも使えますか？</dt>
                 <dd>A. はい、ご利用いただけます。等幅フォント（ソースコードに適したフォント）を採用しており、スペースや改行の変更も正確に検出するため、プログラミングやHTMLのコード比較にも最適です。</dd>
 
@@ -304,7 +347,7 @@
         <a href="contact.html">お問い合わせ</a>
     </div>
     <div class="copyright">&copy; 2026 WebTools Pro. All rights reserved.</div>
-    <div class="footer-note">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
+    <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
 </footer>
 
 <script>
