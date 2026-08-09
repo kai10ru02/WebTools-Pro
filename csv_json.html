@@ -22,14 +22,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 
     <style>
+        /* ==== 全体レイアウト調整用 ==== */
+        .main-wrapper {
+            max-width: 900px; /* エディタの横並びを考慮し少し広めに設定 */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
-        h1 {
+        .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-top: 0;
+            margin-top: 20px;
             margin-bottom: 10px;
             font-size: 1.8rem;
             letter-spacing: 1px;
@@ -37,18 +44,20 @@
         }
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #64748b;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
+            line-height: 1.6;
         }
 
+        /* ツール本体エリア (PDFの base64-container デザインを適用) */
         .tool-panel {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
         /* エディタレイアウト（PCは横並び、スマホは縦並び） */
@@ -137,15 +146,15 @@
             height: 48px;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
         }
         .btn-convert:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(14, 165, 233, 0.35);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
         }
 
         /* サブアクションボタン（コピー、DLなど） */
@@ -200,22 +209,92 @@
                 height: 52px; 
                 font-size: 1.3rem; 
             }
+            .tool-panel {
+                padding: 25px 20px;
+            }
         }
 
         /* ==== SEO用テキストセクション ==== */
-        .seo-content { padding-top: 20px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
-        .seo-content h2 { font-size: 1.3rem; color: #0f172a; margin-bottom: 20px; margin-top: 30px; text-align: left; border-left: 4px solid #0ea5e9; padding-left: 12px; }
-        .seo-content p, .seo-content li, .seo-content dd { color: #475569; font-size: 0.95rem; line-height: 1.8; }
-        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 30px; }
-        .seo-content li { margin-bottom: 8px; }
-        .seo-content strong { color: #0ea5e9; }
-        .seo-content dt { font-weight: bold; color: #0ea5e9; margin-top: 20px; margin-bottom: 5px; }
-        .seo-content dd { margin-bottom: 20px; margin-left: 0; }
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+        .seo-content h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .seo-content li {
+            margin-bottom: 12px;
+        }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+        
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list {
+            margin: 0;
+            padding: 0;
+        }
+        .faq-list dt {
+            font-weight: bold;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-list dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .faq-list dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 900px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -233,6 +312,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .seo-content {
+                padding: 25px 20px;
+            }
         }
     </style>
 </head>
@@ -260,8 +345,8 @@
             </div>
         </div>
 
-        <div class="container">
-            <h1>CSV ↔ JSON 変換ツール</h1>
+        <div class="main-wrapper">
+            <h1 class="tool-heading">CSV ↔ JSON 変換ツール</h1>
             <div class="subtitle">データをブラウザ上で安全に相互変換。ExcelデータのWeb用フォーマット化に最適です。</div>
             
             <div class="tool-panel">
@@ -332,7 +417,7 @@
                 </ol>
 
                 <h2>よくある質問 (FAQ)</h2>
-                <dl>
+                <dl class="faq-list">
                     <dt>Q. CSVをJSONにする際、1行目はどう扱われますか？</dt>
                     <dd>A. 当ツールでは、CSVの「1行目（ヘッダー行）」をJSONの「キー（プロパティ名）」として自動認識し、各行をオブジェクトの配列として出力します。</dd>
 

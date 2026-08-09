@@ -12,40 +12,48 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840367321068720" crossorigin="anonymous"></script>
 
     <style>
+        /* ==== 全体レイアウト調整用 ==== */
+        .main-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
-        h1 {
+        .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-top: 0;
-            margin-bottom: 8px;
-            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
             letter-spacing: 1px;
             font-weight: 800;
         }
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #64748b;
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            line-height: 1.6;
         }
 
+        /* ツール本体エリア */
         .tool-panel {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
-        /* エディタレイアウト（左：入力、右：プレビュー） */
+        /* エディタレイアウト */
         .editor-layout {
             display: grid;
             grid-template-columns: 1fr;
@@ -108,7 +116,7 @@
             box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
         }
         
-        /* プレビュー表示エリア（GitHub Light風スタイル） */
+        /* プレビュー表示エリア */
         .preview-content {
             flex: 1;
             width: 100%;
@@ -151,7 +159,7 @@
             background-color: #f1f5f9;
             border-radius: 6px;
             font-family: Consolas, monospace;
-            color: #ef4444; /* コードを赤系に */
+            color: #ef4444;
         }
         .preview-content pre {
             padding: 16px;
@@ -189,7 +197,7 @@
         .action-bar {
             display: flex;
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 25px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -202,7 +210,7 @@
             font-size: 0.9rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -217,28 +225,95 @@
             background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             color: #ffffff;
             border: none;
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.25);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
         }
         .btn-action.primary:hover {
-            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
             color: #ffffff;
         }
 
         /* ==== SEO用テキストセクション ==== */
-        .seo-content { padding-top: 20px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
-        .seo-content h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 15px; margin-top: 35px; text-align: left; border-left: 4px solid #0ea5e9; padding-left: 10px; }
-        .seo-content p, .seo-content li, .seo-content dd { color: #475569; font-size: 0.9rem; line-height: 1.7; }
-        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 25px; }
-        .seo-content li { margin-bottom: 6px; }
-        .seo-content strong { color: #0ea5e9; }
-        .seo-content dt { font-weight: bold; color: #0ea5e9; margin-top: 15px; margin-bottom: 5px; }
-        .seo-content dd { margin-bottom: 15px; margin-left: 0; }
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+        .seo-content h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .seo-content li {
+            margin-bottom: 12px;
+        }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+        
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list {
+            margin: 0;
+            padding: 0;
+        }
+        .faq-list dt {
+            font-weight: bold;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-list dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .faq-list dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 1000px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -256,6 +331,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .tool-panel {
+                padding: 25px 20px;
+            }
+            .seo-content {
+                padding: 25px 20px;
+            }
         }
 
         /* 印刷（PDF保存）時のスタイル設定 */
@@ -293,8 +377,8 @@
             </div>
         </div>
 
-        <div class="container">
-            <h1>リアルタイム Markdown エディタ</h1>
+        <div class="main-wrapper">
+            <h1 class="tool-heading">リアルタイム Markdown エディタ</h1>
             <div class="subtitle">打った文字が瞬時にリッチな文書に変換されます。HTMLやPDFとして保存可能。</div>
             
             <div class="tool-panel">
@@ -352,7 +436,7 @@
                 </ul>
 
                 <h2>よくある質問 (FAQ)</h2>
-                <dl>
+                <dl class="faq-list">
                     <dt>Q. 入力した文章が外部に保存されることはありますか？</dt>
                     <dd>A. 一切ありません。入力データの解析とプレビュー表示はすべてお使いの端末（ブラウザ）上で処理されています。機密性の高い社内ドキュメントの作成にも安全にご利用いただけます。</dd>
 
@@ -384,36 +468,7 @@
         const previewPane = document.getElementById('preview-pane');
 
         // デフォルトのプレースホルダーテキストをセット
-        const defaultText = `# リアルタイム Markdown エディタへようこそ！
-
-左側にMarkdownを入力すると、**右側に即座にプレビュー**が表示されます。
-
-## 機能ハイライト
-- ⚡ サーバー通信なしの超高速プレビュー
-- 🔒 データは外部に送信されないため安全
-- 📄 PDF、HTML、Markdown形式で保存可能
-
-### 記述例
-
-1. **太字** や *斜体*
-2. ~~取り消し線~~
-3. [WebTools Pro ホームへ](index.html)
-
-> 引用ブロックも綺麗に表示されます。
-> 階層化することも可能です。
-
-\`\`\`javascript
-// コードブロック（シンタックス風）
-function helloWorld() {
-    console.log("Hello, Markdown!");
-}
-\`\`\`
-
-| ツール名 | 用途 |
-| -------- | -------- |
-| 画像圧縮 | 画像を軽くする |
-| PDF分割 | PDFを取り出す |
-`;
+        const defaultText = `# リアルタイム Markdown エディタへようこそ！\n\n左側にMarkdownを入力すると、**右側に即座にプレビュー**が表示されます。\n\n## 機能ハイライト\n- ⚡ サーバー通信なしの超高速プレビュー\n- 🔒 データは外部に送信されないため安全\n- 📄 PDF、HTML、Markdown形式で保存可能\n\n### 記述例\n\n1. **太字** や *斜体*\n2. ~~取り消し線~~\n3. [WebTools Pro ホームへ](index.html)\n\n> 引用ブロックも綺麗に表示されます。\n> 階層化することも可能です。\n\n\`\`\`javascript\n// コードブロック（シンタックス風）\nfunction helloWorld() {\n    console.log("Hello, Markdown!");\n}\n\`\`\`\n\n| ツール名 | 用途 |\n| -------- | -------- |\n| 画像圧縮 | 画像を軽くする |\n| PDF分割 | PDFを取り出す |\n`;
 
         // 初期表示の設定
         mdInput.value = defaultText;
@@ -452,28 +507,28 @@ function helloWorld() {
                 fileName = "document.md";
                 mimeType = "text/markdown";
             } else if (type === 'html') {
-                // 完全なHTMLファイルとして保存できるようにメタタグ等を付与
+                // CMS等のパーサー誤作動を防ぐため、HTMLタグの文字列を分割して結合
                 const bodyContent = marked.parse(mdInput.value);
-                content = `<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>Markdown Export</title>
-<style>
-  body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; color: #333; }
-  pre { background: #f4f4f4; padding: 15px; border-radius: 5px; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #ddd; padding: 8px; }
-  th { background-color: #f2f2f2; }
-  a { color: #0ea5e9; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; color: #e11d48; }
-</style>
-</head>
-<body>
-${bodyContent}
-</body>
-</html>`;
+                content = "<!DOCTYPE html>\n" +
+                          "<html lang=\"ja\">\n" +
+                          "<head>\n" +
+                          "<meta charset=\"UTF-8\">\n" +
+                          "<title>Markdown Export</title>\n" +
+                          "<style>\n" +
+                          "  body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: auto; color: #333; }\n" +
+                          "  pre { background: #f4f4f4; padding: 15px; border-radius: 5px; }\n" +
+                          "  table { border-collapse: collapse; width: 100%; }\n" +
+                          "  th, td { border: 1px solid #ddd; padding: 8px; }\n" +
+                          "  th { background-color: #f2f2f2; }\n" +
+                          "  a { color: #0ea5e9; text-decoration: none; }\n" +
+                          "  a:hover { text-decoration: underline; }\n" +
+                          "  code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; color: #e11d48; }\n" +
+                          "</" + "style>\n" +
+                          "</" + "head>\n" +
+                          "<body>\n" +
+                          bodyContent + "\n" +
+                          "</" + "body>\n" +
+                          "</" + "html>";
                 fileName = "document.html";
                 mimeType = "text/html";
             }

@@ -14,36 +14,45 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* ==== 全体レイアウト調整用 ==== */
+        .main-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         /* ==== ツール固有のスタイル (ライトテーマ対応) ==== */
-        h1 {
+        .tool-heading {
             text-align: center;
-            background: linear-gradient(45deg, var(--primary-cyan, #0ea5e9), #4facfe);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-top: 0;
-            margin-bottom: 8px;
-            font-size: 1.6rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
             letter-spacing: 1px;
             font-weight: 800;
         }
         .subtitle {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #64748b;
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            line-height: 1.6;
         }
 
+        /* ツール本体エリア (PDFの base64-container デザインを適用) */
         .tool-panel {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
+            padding: 40px 30px;
+            margin-bottom: 40px;
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
         /* タイマー表示部 */
@@ -164,20 +173,87 @@
         }
         input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 
-        /* ==== SEO用テキストセクション ==== */
-        .seo-content { padding-top: 20px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
-        .seo-content h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 15px; margin-top: 35px; text-align: left; border-left: 4px solid #0ea5e9; padding-left: 10px; }
-        .seo-content p, .seo-content li, .seo-content dd { color: #475569; font-size: 0.9rem; line-height: 1.7; }
-        .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 25px; }
-        .seo-content li { margin-bottom: 6px; }
-        .seo-content strong { color: #0ea5e9; }
-        .seo-content dt { font-weight: bold; color: #0ea5e9; margin-top: 15px; margin-bottom: 5px; }
-        .seo-content dd { margin-bottom: 15px; margin-left: 0; }
+        /* ==== SEO用テキストセクション (共通スタイル) ==== */
+        .seo-content {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+        .seo-content h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seo-content h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.2em;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .seo-content li {
+            margin-bottom: 12px;
+        }
+        .seo-content strong {
+            color: #0f172a;
+            background: linear-gradient(transparent 70%, #bae6fd 70%);
+        }
+        
+        /* FAQ(よくある質問) の専用スタイル */
+        .faq-list {
+            margin: 0;
+            padding: 0;
+        }
+        .faq-list dt {
+            font-weight: bold;
+            color: #0284c7;
+            background: #f0f9ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-list dd {
+            margin: 0;
+            padding: 15px 20px 25px 20px;
+            border-bottom: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .faq-list dd:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
         /* スポンサーリンク用簡易スタイル */
         .ad-slot {
-            margin: 20px auto;
+            margin: 30px auto;
             text-align: center;
+            max-width: 800px;
         }
         .ad-label {
             font-size: 0.75rem;
@@ -195,6 +271,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .tool-panel {
+                padding: 25px 20px;
+            }
+            .seo-content {
+                padding: 25px 20px;
+            }
         }
     </style>
 </head>
@@ -222,8 +308,8 @@
             </div>
         </div>
 
-        <div class="container">
-            <h1>ポモドーロ・タイマー＆環境音</h1>
+        <div class="main-wrapper">
+            <h1 class="tool-heading">ポモドーロ・タイマー＆環境音</h1>
             <div class="subtitle">25分の集中と5分の休憩のサイクルで生産性を最大化。環境音で集中をサポートします。</div>
             
             <div class="tool-panel">
@@ -285,7 +371,7 @@
                 </ul>
 
                 <h2>よくある質問 (FAQ)</h2>
-                <dl>
+                <dl class="faq-list">
                     <dt>Q. 音声ファイルはダウンロードされていますか？通信量が心配です。</dt>
                     <dd>A. ご安心ください。当ジェネレーターは外部の音声ファイル（mp3など）を一切読み込まず、<strong>ブラウザに搭載されているWeb Audio APIを利用して、数式からリアルタイムにノイズを自動生成</strong>しています。そのため通信量はゼロで、完全なオフライン状態でも動作します。</dd>
 
