@@ -102,6 +102,99 @@ nav a:hover, nav a.active {
     color: var(--accent-sky);
 }
 
+nav { display: flex; gap: 24px; }
+nav a {
+    color: var(--header-footer-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent-sky);
+}
+
+/* --- 2. 共通ヘッダー (ダークカラー適用) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header-footer-bg);
+    border-bottom: 1px solid var(--header-footer-border);
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    gap: 20px; /* 要素同士の重なりを防止する間隔 */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0; /* ロゴの潰れ防止 */
+}
+
+.logo-img {
+    height: 38px;
+    width: auto;
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+}
+
+.logo-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--header-footer-text);
+    transition: color 0.2s ease;
+}
+
+.logo:hover .logo-img { opacity: 0.85; }
+.logo:hover .logo-text { color: var(--accent-sky); }
+
+/* ナビゲーション（中央配置） */
+nav { 
+    display: flex; 
+    gap: 24px; 
+}
+
+nav a {
+    color: var(--header-footer-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent-sky);
+}
+
+/* 言語切り替えボタン（右端配置） */
+.language-switch {
+    display: flex;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--header-footer-muted);
+    flex-shrink: 0; /* ボタンの潰れ防止 */
+}
+
+.language-switch a {
+    color: var(--header-footer-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.language-switch a:hover {
+    color: var(--accent-sky);
+}
+
 /* --- 3. ホーム画面：ヒーローセクション --- */
 .hero {
     text-align: center;
