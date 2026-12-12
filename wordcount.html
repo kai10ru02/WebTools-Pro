@@ -24,8 +24,6 @@
     <link rel="icon" href="logo.jpg">
     <link rel="stylesheet" href="style.css">
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840367321068720" crossorigin="anonymous"></script>
-
     <style>
         /* ==== ツール固有のスタイル (Base64デザイン適応) ==== */
         .container {
@@ -257,37 +255,11 @@
         .seo-content li { margin-bottom: 12px; }
         .seo-content strong { color: #0f172a; background: linear-gradient(transparent 70%, #bae6fd 70%); }
         
-        /* FAQ(よくある質問) の専用スタイル */
         .faq-list { margin: 0; padding: 0; }
         .faq-list dt { font-weight: bold; color: #0284c7; background: #f0f9ff; padding: 15px 20px; border-radius: 8px; margin-top: 20px; margin-bottom: 0; display: flex; align-items: center; gap: 10px; }
         .faq-list dd { margin: 0; padding: 15px 20px 25px 20px; border-bottom: 1px dashed #cbd5e1; color: #475569; font-size: 0.95rem; line-height: 1.7; }
         .faq-list dd:last-child { border-bottom: none; padding-bottom: 0; }
-        
-        /* スポンサーリンク用簡易スタイル */
-        .ad-slot {
-            margin: 30px auto;
-            text-align: center;
-            max-width: 800px;
-        }
-        .ad-label {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            display: block;
-            margin-bottom: 5px;
-        }
-        .ad-wrapper {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            padding: 20px;
-            color: #94a3b8;
-            border-radius: 8px;
-            min-height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
 
-        /* レスポンシブ対応 */
         @media (max-width: 768px) {
             .seo-content { padding: 25px 20px; }
         }
@@ -302,7 +274,7 @@
     </a>
     <nav>
         <a href="index.html">ホーム</a>
-        <a href="about.html">管理者情報</a>
+        <a href="about.html">管理者情報</a> 
         <a href="terms.html">利用規約</a>
         <a href="privacy.html">プライバシーポリシー</a>
         <a href="contact.html">お問い合わせ</a>
@@ -313,14 +285,7 @@
 </header>
 
 <main class="main-content">
-    <div class="ad-slot">
-        <span class="ad-label">スポンサーリンク</span>
-        <div class="ad-wrapper">
-            (広告スペース)
-        </div>
-    </div>
-
-    <div class="container">
+    <div class="container" style="margin-top: 40px;">
         <h1>高機能文字数カウントツール</h1>
         
         <div class="stats-grid">
@@ -420,13 +385,6 @@
             </div>
         </div>
 
-        <div class="ad-slot">
-            <span class="ad-label">スポンサーリンク</span>
-            <div class="ad-wrapper">
-                (広告スペース)
-            </div>
-        </div>
-
         <section class="seo-content">
             <h2>この文字数カウントツールの特徴・メリット</h2>
             <ul>
@@ -485,11 +443,9 @@
     function countText() {
         const text = document.getElementById("text-input").value;
 
-        // 1. 全体文字数 & 空白除外
         const countAll = text.length;
         const countNoSpace = text.replace(/\s/g, "").length;
 
-        // 2. 推定読了時間 (500字/分)
         let readTimeStr = "0分";
         if (countAll > 0) {
             const minutes = Math.floor(countAll / 500);
@@ -501,32 +457,22 @@
             }
         }
 
-        // 3. バイト数 (UTF-8)
         const byteCount = new Blob([text]).size;
-
-        // 4. 行数 & 段落数
         const countLine = text === "" ? 0 : text.split("\n").length;
         const paragraphs = text.split(/\n+/).filter(p => p.trim() !== "");
         const countParagraph = text === "" ? 0 : paragraphs.length;
-
-        // 5. 単語数 (英単語)
         const words = text.match(/[a-zA-Z0-9_]+/g);
         const countWord = words ? words.length : 0;
-
-        // 6. 原稿用紙枚数
         const manuscriptSheets = countAll === 0 ? "0" : (countAll / 400).toFixed(1);
 
-        // 7. 文字種別カウント
         const hiragana = (text.match(/[\u3040-\u309F]/g) || []).length;
         const katakana = (text.match(/[\u30A0-\u30FF]/g) || []).length;
         const kanji = (text.match(/[\u4E00-\u9FFF]/g) || []).length;
         const alpha = (text.match(/[a-zA-Z0-9]/g) || []).length;
         const other = countAll - (hiragana + katakana + kanji + alpha);
 
-        // 割合計算
         const calcRatio = (val) => countAll === 0 ? "0%" : ((val / countAll) * 100).toFixed(1) + "%";
 
-        // メイン数値の表示
         document.getElementById("char-count-all").innerText = countAll.toLocaleString();
         document.getElementById("char-count-no-space").innerText = countNoSpace.toLocaleString();
         document.getElementById("read-time").innerText = readTimeStr;
@@ -536,7 +482,6 @@
         document.getElementById("word-count").innerText = countWord.toLocaleString();
         document.getElementById("manuscript-count").innerText = manuscriptSheets;
 
-        // 文字種内訳の表示
         document.getElementById("count-hiragana").innerText = hiragana;
         document.getElementById("ratio-hiragana").innerText = calcRatio(hiragana);
         document.getElementById("count-katakana").innerText = katakana;
@@ -549,7 +494,6 @@
         document.getElementById("ratio-other").innerText = calcRatio(other);
     }
 
-    // テキスト整形ツール機能
     function transformText(action) {
         const textarea = document.getElementById("text-input");
         let text = textarea.value;
@@ -565,12 +509,12 @@
             case 'toFull':
                 text = text.replace(/[!-~]/g, function(s) {
                     return String.fromCharCode(s.charCodeAt(0) + 0xFEE0);
-                }).replace(/ /g, " "); // 半角スペースを全角に
+                }).replace(/ /g, " ");
                 break;
             case 'toHalf':
                 text = text.replace(/[！-～]/g, function(s) {
                     return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
-                }).replace(/ /g, " "); // 全角スペースを半角に
+                }).replace(/ /g, " ");
                 break;
             case 'removeSpace':
                 text = text.replace(/[ \t\u3000]/g, "");
@@ -584,7 +528,7 @@
         }
 
         textarea.value = text;
-        countText(); // 変換後に数値を再計算
+        countText();
     }
 
     function copyText() {

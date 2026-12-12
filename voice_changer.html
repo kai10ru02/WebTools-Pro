@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840367321068720" crossorigin="anonymous"></script>
 <style>
 /* ==== ボイスチェンジャー固有のスタイル (ライトテーマ・Base64デザイン適応) ====*/
 .container {
@@ -203,18 +202,11 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; cur
 .seo-content ul, .seo-content ol { padding-left: 20px; margin-bottom: 40px; }
 .seo-content li { margin-bottom: 12px; }
 .seo-content strong { color: #0f172a; background: linear-gradient(transparent 70%, #bae6fd 70%); }
-/* FAQ(よくある質問) の専用スタイル */
 .faq-list { margin: 0; padding: 0; }
 .faq-list dt { font-weight: bold; color: #0284c7; background: #f0f9ff; padding: 15px 20px; border-radius: 8px; margin-top: 20px; margin-bottom: 0; display: flex; align-items: center; gap: 10px; }
 .faq-list dd { margin: 0; padding: 15px 20px 25px 20px; border-bottom: 1px dashed #cbd5e1; color: #475569; font-size: 0.95rem; line-height: 1.7; }
 .faq-list dd:last-child { border-bottom: none; padding-bottom: 0; }
 
-/* スポンサーリンク用簡易スタイル */
-.ad-slot { margin: 30px auto; text-align: center; max-width: 800px;}
-.ad-label { font-size: 0.75rem; color: #94a3b8; display: block; margin-bottom: 5px; }
-.ad-wrapper { background: #f8fafc; border: 1px dashed #cbd5e1; padding: 20px; color: #94a3b8; border-radius: 8px; min-height: 90px; display: flex; align-items: center; justify-content: center; }
-
-/* レスポンシブ対応 */
 @media (max-width: 768px) {
   .editor-panel, .seo-content { padding: 25px 20px; }
 }
@@ -238,11 +230,7 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; cur
         </div>
 </header>
 <main>
-  <div class="ad-slot">
-    <span class="ad-label">スポンサーリンク </span>
-    <div class="ad-wrapper">(広告スペース)</div>
-  </div>
-  <div class="container">
+  <div class="container" style="margin-top: 40px;">
     <h1 class="tool-heading">ボイスチェンジャー&レコーダー</h1>
     <p class="subtitle">マイクで録音、または音声をアップロードして、様々な声に加工して保存できます。</p>
     <div class="input-methods">
@@ -300,11 +288,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; cur
       <div class="status-msg" id="status-msg"></div>
     </div>
     
-    <div class="ad-slot">
-      <span class="ad-label">スポンサーリンク</span>
-      <div class="ad-wrapper">(広告スペース)</div>
-    </div>
-    
     <section class="seo-content">
       <h2>無料ボイスチェンジャー・録音ツールの特徴</h2>
       <ul>
@@ -343,19 +326,15 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 5px; cur
   <div class="footer-note" style="text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">※当サイトのツールは全て端末内(ローカル)で処理されるため、データが外部に送信されることはありません。</div>
 </footer>
 <script>
-// === 録音関連の変数 ===
 let mediaRecorder;
 let audioChunks = [];
 let isRecording = false;
 let recordStartTime;
 let recordTimerInterval;
-// === 音声処理関連の変数 ===
 let targetBuffer = null;
 let originalFileName = "voice";
-// Tone.jsのノード
 let player, bitCrusher, freeverb;
 let isPlaying = false;
-// エフェクトの現在値
 let currentPitch = 0;
 let currentSpeed = 1.0;
 let isRobot = false;
@@ -364,17 +343,13 @@ const mainStatus = document.getElementById("main-status");
 const editorPanel = document.getElementById("editor-panel");
 const playBtn = document.getElementById("play-btn");
 
-// ==========================================
-// 🎤 1. 録音機能 (MediaRecorder)
-// ==========================================
 async function toggleRecording() {
   const recordZone = document.getElementById("record-zone");
   const recordText = document.getElementById("record-text");
   const recordTimeDisplay = document.getElementById("record-time");
-  if (isPlaying) togglePlay(); // 再生中なら止める
+  if (isPlaying) togglePlay(); 
   
   if (!isRecording) {
-    // 録音開始
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaRecorder = new MediaRecorder(stream);
@@ -384,12 +359,10 @@ async function toggleRecording() {
         const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
         originalFileName = "recorded_voice";
         loadAudioFromBlob(audioBlob);
-        // マイクへのアクセスを解放
         stream.getTracks().forEach(track => track.stop());
       };
       mediaRecorder.start();
       isRecording = true;
-      // UI変更
       recordZone.classList.add("recording");
       recordText.innerText = "🔴 録音中... (クリックで停止)";
       recordTimeDisplay.style.display = "block";
@@ -407,11 +380,9 @@ async function toggleRecording() {
       alert("マイクへのアクセスが拒否されたか、使用できません。ブラウザの設定を確認してください。");
     }
   } else {
-    // 録音停止
     mediaRecorder.stop();
     isRecording = false;
     clearInterval(recordTimerInterval);
-    // UI戻す
     recordZone.classList.remove("recording");
     recordText.innerText = "クリックして録音開始";
     recordTimeDisplay.style.display = "none";
@@ -419,9 +390,6 @@ async function toggleRecording() {
   }
 }
 
-// ==========================================
-// 📁 2. ファイルアップロード機能
-// ==========================================
 const dropZone = document.getElementById("drop-zone");
 ['dragenter', 'dragover'].forEach(eName =>
   dropZone.addEventListener(eName, e => { e.preventDefault(); dropZone.style.borderColor = "#0ea5e9"; }, false)
@@ -444,9 +412,6 @@ function processInputFile(file) {
   loadAudioFromBlob(file);
 }
 
-// ==========================================
-// ⚙️ 3. 音声データの読み込み・Tone.js設定
-// ==========================================
 async function loadAudioFromBlob(fileOrBlob) {
   mainStatus.className = "status-msg status-loading";
   mainStatus.innerText = "音声を解析・高音質エンジンにロード中...";
@@ -456,7 +421,7 @@ async function loadAudioFromBlob(fileOrBlob) {
     const arrayBuffer = await fileOrBlob.arrayBuffer();
     targetBuffer = await Tone.context.decodeAudioData(arrayBuffer);
     setupToneNodes();
-    applyPreset('normal', document.querySelector('.preset-btn')); // 初期化
+    applyPreset('normal', document.querySelector('.preset-btn')); 
     mainStatus.innerText = "";
     editorPanel.style.display = "block";
     document.getElementById("status-msg").innerText = "";
@@ -471,26 +436,19 @@ function setupToneNodes() {
   if (player) player.dispose();
   if (bitCrusher) bitCrusher.dispose();
   if (freeverb) freeverb.dispose();
-  // ノードの生成（直列につなぐ準備）
   player = new Tone.GrainPlayer({
     url: targetBuffer, loop: true, grainSize: 0.1, overlap: 0.05
   });
-  bitCrusher = new Tone.BitCrusher(4); // ロボット声用
-  bitCrusher.wet.value = 0; // 最初はオフ
-  freeverb = new Tone.Freeverb({ roomSize: 0.8, dampening: 3000 }); // お風呂場用
-  freeverb.wet.value = 0; // 最初はオフ
-  // 接続: Player -> BitCrusher -> Freeverb -> 出力
+  bitCrusher = new Tone.BitCrusher(4); 
+  bitCrusher.wet.value = 0; 
+  freeverb = new Tone.Freeverb({ roomSize: 0.8, dampening: 3000 }); 
+  freeverb.wet.value = 0; 
   player.chain(bitCrusher, freeverb, Tone.Destination);
 }
 
-// ==========================================
-// 🎛️ 4. ボイスチェンジャー（エフェクト）機能
-// ==========================================
 function applyPreset(type, btnElement) {
-  // ボタンの見た目更新
   document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
   if (btnElement) btnElement.classList.add('active');
-  // デフォルト値
   currentPitch = 0; currentSpeed = 1.0; isRobot = false; isReverb = false;
   switch(type) {
     case 'helium': currentPitch = 8; currentSpeed = 1.1; break;
@@ -502,14 +460,12 @@ function applyPreset(type, btnElement) {
     case 'slow': currentSpeed = 0.6; break;
     case 'normal': default: break;
   }
-  // スライダーのUIを同期
   document.getElementById("pitch-slider").value = currentPitch;
   document.getElementById("speed-slider").value = currentSpeed;
   updateEffectNodes();
 }
 
 function updateCustomParams() {
-  // 手動でスライダーを動かした場合はプリセットのハイライトを消す
   document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
   currentPitch = parseInt(document.getElementById("pitch-slider").value);
   currentSpeed = parseFloat(document.getElementById("speed-slider").value);
@@ -527,9 +483,6 @@ function updateEffectNodes() {
   }
 }
 
-// ==========================================
-// ▶️ 5. 再生コントロール
-// ==========================================
 async function togglePlay() {
   if (!player) return;
   await Tone.start();
@@ -546,9 +499,6 @@ async function togglePlay() {
   }
 }
 
-// ==========================================
-// 💾 6. オフラインレンダリング＆ダウンロード
-// ==========================================
 function toggleFormatStyle() {
   const isMp3 = document.querySelector('input[name="out-format"]:checked').value === 'mp3';
   document.getElementById("lbl-mp3").classList.toggle("checked", isMp3);
@@ -570,7 +520,6 @@ async function exportAudio() {
   const duration = targetBuffer.duration / currentSpeed;
   
   try {
-    // Tone.Offline を使って加工状態をバックグラウンドでレンダリング
     const renderedBuffer = await Tone.Offline(async ({ context }) => {
       const offPlayer = new Tone.GrainPlayer({
         url: targetBuffer, playbackRate: currentSpeed,
@@ -618,7 +567,6 @@ async function exportAudio() {
   }
 }
 
-// 非同期WAVエンコーダー
 async function audioBufferToWavAsync(buffer, onProgress) {
   let numOfChan = buffer.numberOfChannels,
       length = buffer.length * numOfChan * 2 + 44,
@@ -655,7 +603,6 @@ async function audioBufferToWavAsync(buffer, onProgress) {
   return new Blob([bufferArr], { type: "audio/wav" });
 }
 
-// 非同期MP3エンコーダー
 async function audioBufferToMp3Async(buffer, onProgress) {
   const channels = buffer.numberOfChannels;
   const mp3encoder = new lamejs.Mp3Encoder(channels, buffer.sampleRate, 128);
